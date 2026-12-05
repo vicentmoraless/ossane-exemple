@@ -1,0 +1,1481 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <title>Ossane | Clínica de Fisioterapia y Osteopatía</title>
+  <meta name="description" content="Clínica de Fisioterapia y Osteopatía en Algemesí, Valencia. Especialistas en tratamiento del dolor, maternidad, suelo pélvico y fisioterapia pediátrica.">
+  <link rel="icon" type="image/jpeg" href="https://i.postimg.cc/3r9G4b6y/clinica-ossane.jpg">
+  <link rel="preload" as="image" href="https://i.postimg.cc/ZKpx9L84/sala.png">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Ossane | Clínica de Fisioterapia y Osteopatía">
+  <meta property="og:description" content="Fisioterapia, osteopatía y atención especializada en maternidad y bebés, en Algemesí, Valencia.">
+  <meta property="og:image" content="https://i.postimg.cc/ZKpx9L84/sala.png">
+  <meta property="og:locale" content="es_ES">
+
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Ossane | Clínica de Fisioterapia y Osteopatía">
+  <meta name="twitter:description" content="Fisioterapia, osteopatía y atención especializada en maternidad y bebés, en Algemesí, Valencia.">
+  <meta name="twitter:image" content="https://i.postimg.cc/ZKpx9L84/sala.png">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Lato:wght@300;400;700&display=swap" rel="stylesheet">
+
+  <style>
+    /* 1. VARIABLES Y RESET */
+    :root {
+      --color-bg: #F9F6F0;
+      --color-primary: #1A362D;
+      --color-accent: #C29B70;
+      --color-nude: #E8D8D3;
+      --color-text: #4A4A4A;
+      --color-white: #FFFFFF;
+      --font-heading: 'Playfair Display', serif;
+      --font-body: 'Lato', sans-serif;
+      --transition-smooth: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--font-body);
+      background-color: var(--color-bg);
+      color: var(--color-text);
+      line-height: 1.6;
+      overflow-x: hidden;
+      width: 100%;
+    }
+
+    body.modal-open { overflow: hidden; }
+
+    a { color: inherit; }
+
+    .container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+
+    /* 2. NAVBAR */
+    .navbar {
+      position: fixed;
+      top: 0;
+      width: 100%;
+      padding: 1.5rem 0;
+      transition: var(--transition-smooth);
+      z-index: 1000;
+      background-color: rgba(249, 246, 240, 0.97);
+      backdrop-filter: blur(10px);
+      border-bottom: 1px solid transparent;
+    }
+
+    .navbar.scrolled {
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05);
+      padding: 1rem 0;
+      border-bottom: 1px solid var(--color-nude);
+    }
+
+    .nav-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 0 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo img { height: 56px; mix-blend-mode: multiply; }
+
+    .nav-menu { display: flex; align-items: center; gap: 2.5rem; }
+    .nav-list { display: flex; list-style: none; gap: 2.2rem; }
+
+    .nav-link {
+      text-decoration: none;
+      color: var(--color-primary);
+      font-weight: 500;
+      font-size: 0.92rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      position: relative;
+      padding-bottom: 4px;
+      cursor: pointer;
+      background: none;
+      border: none;
+      font-family: var(--font-body);
+    }
+
+    .nav-link::after {
+      content: '';
+      position: absolute;
+      left: 0; bottom: 0;
+      width: 0; height: 2px;
+      background-color: var(--color-accent);
+      transition: var(--transition-smooth);
+    }
+
+    .nav-link:hover::after,
+    .nav-link.active::after { width: 100%; }
+
+    .nav-link.active { color: var(--color-accent); }
+
+    .menu-toggle {
+      display: none;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      background: none;
+      border: none;
+      z-index: 1001;
+      width: 44px;
+      height: 44px;
+      padding: 0;
+      flex-shrink: 0;
+    }
+
+    .menu-toggle .bar {
+      width: 24px;
+      height: 2px;
+      background-color: var(--color-primary);
+      margin: 3px 0;
+      transition: var(--transition-smooth);
+      transform-origin: center;
+    }
+
+    /* 3. BOTONES */
+    .btn-primary, .btn-secondary {
+      display: inline-block;
+      padding: 0.9rem 2.2rem;
+      border-radius: 4px;
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.9rem;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      transition: var(--transition-smooth);
+      cursor: pointer;
+      border: 1px solid var(--color-primary);
+      font-family: var(--font-body);
+    }
+
+    .btn-primary { background-color: var(--color-primary); color: var(--color-white); }
+    .btn-primary:hover { background-color: transparent; color: var(--color-primary); }
+
+    .btn-secondary { background-color: transparent; color: var(--color-primary); }
+    .btn-secondary:hover { background-color: var(--color-primary); color: var(--color-white); }
+
+    /* 4. PAGE SYSTEM (simula multi-página dentro de un solo HTML) */
+    .page { display: none; }
+    .page:focus { outline: none; }
+    .page.active { display: block; animation: fadeIn 0.5s ease; }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: translateY(0); } }
+
+    /* Cabecera interna de página (no-home) */
+    .page-header {
+      padding: 11rem 2rem 4rem;
+      text-align: center;
+      background-color: var(--color-white);
+      border-bottom: 1px solid var(--color-nude);
+    }
+    .page-eyebrow {
+      display: inline-block;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--color-accent);
+      margin-bottom: 1rem;
+    }
+    .page-header h1 {
+      font-family: var(--font-heading);
+      font-size: 3rem;
+      color: var(--color-primary);
+      margin-bottom: 1rem;
+    }
+    .page-header p {
+      max-width: 620px;
+      margin: 0 auto;
+      font-size: 1.1rem;
+      color: var(--color-text);
+    }
+
+    /* 5. HERO (HOME) */
+    .hero {
+      position: relative;
+      height: 92vh;
+      min-height: 600px;
+      display: flex;
+      align-items: center;
+      overflow: hidden;
+      background-color: #000;
+    }
+
+    .hero-slider { position: absolute; top: 0; left: 0; width: 100%; height: 100%; z-index: 1; }
+    .slide {
+      position: absolute; top: 0; left: 0; width: 100%; height: 100%; opacity: 0;
+      transition: opacity 1.5s ease-in-out; background-size: cover; background-position: center;
+    }
+    .slide.active { opacity: 0.55; }
+
+    .hero-overlay {
+      position: relative; z-index: 2; max-width: 1200px; margin: 0 auto;
+      padding: 0 2rem; width: 100%; text-align: center; color: var(--color-white);
+    }
+
+    .hero-eyebrow {
+      display: inline-block;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--color-accent);
+      margin-bottom: 1.2rem;
+    }
+
+    .hero-title { font-family: var(--font-heading); font-size: 3.6rem; margin-bottom: 1.5rem; line-height: 1.15; }
+    .hero-text { font-size: 1.25rem; margin-bottom: 2.5rem; max-width: 680px; margin-left: auto; margin-right: auto; font-weight: 300; }
+    .hero-buttons { display: flex; gap: 1rem; justify-content: center; }
+
+    /* 6. MÉTODO DE TRABAJO (bloque inspirado en "de la Fuente") */
+    .method {
+      padding: 7rem 2rem;
+      background-color: var(--color-white);
+    }
+    .method-head { text-align: center; max-width: 700px; margin: 0 auto 4.5rem; }
+    .method-eyebrow {
+      display: block;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+      font-size: 0.78rem;
+      font-weight: 700;
+      color: var(--color-accent);
+      margin-bottom: 0.8rem;
+    }
+    .method-head h2 {
+      font-family: var(--font-heading);
+      font-size: 2.6rem;
+      color: var(--color-primary);
+      margin-bottom: 1rem;
+    }
+    .method-head p { font-size: 1.05rem; }
+
+    /* 7. SOBRE NOSOTROS */
+    .about { padding: 7rem 2rem; background-color: var(--color-bg); }
+    .about-grid { display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 5rem; align-items: center; max-width: 1200px; margin: 0 auto; }
+    .about-image img { width: 100%; border-radius: 6px; box-shadow: 0 10px 30px rgba(0,0,0,0.06); }
+    .about-content h2 { font-family: var(--font-heading); color: var(--color-primary); font-size: 2.6rem; margin-bottom: 1.5rem; line-height: 1.2; }
+    .about-content p { font-size: 1.08rem; color: var(--color-text); margin-bottom: 1.3rem; }
+    .highlight-ss { color: var(--color-accent); font-weight: 700; font-family: var(--font-heading); font-style: italic; }
+
+    /* 8. SERVICIOS (HOME) - 3 áreas resumidas */
+    .services-summary { padding: 7rem 2rem; background-color: var(--color-white); }
+    .services-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; max-width: 1200px; margin: 3.5rem auto 0; }
+    .service-card {
+      background: var(--color-bg);
+      border: 1px solid var(--color-nude);
+      border-radius: 6px;
+      overflow: hidden;
+      transition: var(--transition-smooth);
+      cursor: pointer;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      text-decoration: none;
+      color: inherit;
+    }
+    .service-card:hover { box-shadow: 0 14px 30px rgba(26,54,45,0.08); transform: translateY(-4px); }
+    .card-image { height: 200px; overflow: hidden; }
+    .card-image img { width: 100%; height: 100%; object-fit: cover; }
+    .card-content { padding: 2.2rem; flex-grow: 1; display: flex; flex-direction: column; }
+    .card-content h3 { font-family: var(--font-heading); color: var(--color-primary); font-size: 1.4rem; margin-bottom: 0.8rem; }
+    .pills-container { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-bottom: 1rem; }
+    .pill { background-color: var(--color-nude); color: var(--color-primary); padding: 0.35rem 0.9rem; border-radius: 4px; font-size: 0.72rem; font-weight: 600; }
+    .card-footer { margin-top: auto; padding-top: 1.2rem; color: var(--color-accent); font-weight: 700; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 1px; }
+
+    /* 9. PÁGINA TRATAMIENTOS - tabs + listado */
+    .treat-section { padding: 5rem 2rem 7rem; background-color: var(--color-bg); }
+    .treat-tabs {
+      display: flex;
+      justify-content: center;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      margin-bottom: 4rem;
+    }
+    .treat-tab {
+      padding: 0.8rem 1.8rem;
+      border-radius: 40px;
+      border: 1px solid var(--color-primary);
+      background: transparent;
+      color: var(--color-primary);
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+    }
+    .treat-tab.active, .treat-tab:hover { background-color: var(--color-primary); color: var(--color-white); }
+
+    .treat-panel { display: none; max-width: 950px; margin: 0 auto; }
+    .treat-panel.active { display: block; animation: fadeIn 0.4s ease; }
+    .treat-panel-head { text-align: center; margin-bottom: 3rem; }
+    .treat-panel-head h2 { font-family: var(--font-heading); font-size: 2.2rem; color: var(--color-primary); margin-bottom: 0.8rem; }
+    .treat-panel-head p { max-width: 600px; margin: 0 auto; }
+
+    .treat-list { display: grid; grid-template-columns: repeat(2, 1fr); gap: 1.2rem; }
+    .treat-item {
+      background: var(--color-white);
+      border: 1px solid var(--color-nude);
+      border-radius: 6px;
+      padding: 1.6rem 1.8rem;
+      display: flex;
+      align-items: baseline;
+      gap: 1rem;
+    }
+    .treat-item {
+      cursor: pointer;
+      transition: var(--transition-smooth);
+      text-decoration: none;
+    }
+    .treat-item:hover { border-color: var(--color-accent); background-color: var(--color-white); transform: translateX(4px); }
+    .treat-item span.mark { color: var(--color-accent); font-family: var(--font-heading); font-style: italic; font-size: 1.1rem; flex-shrink: 0; }
+    .treat-item span.label { color: var(--color-primary); font-weight: 700; font-size: 1rem; }
+
+    /* 9b. DETALLE DE TRATAMIENTO INDIVIDUAL */
+    .detail-back {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      background: none;
+      border: none;
+      color: var(--color-accent);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      cursor: pointer;
+      margin-bottom: 1.5rem;
+    }
+    .treat-detail-body { padding: 5rem 2rem 7rem; background-color: var(--color-bg); }
+    .treat-detail-grid {
+      max-width: 950px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 0;
+    }
+    .treat-detail-meta {
+      display: flex;
+      gap: 0.6rem;
+      flex-wrap: wrap;
+      margin-bottom: 2.5rem;
+    }
+    .treat-detail-block {
+      background: var(--color-white);
+      border: 1px solid var(--color-nude);
+      border-radius: 6px;
+      padding: 2.5rem;
+      margin-bottom: 1.5rem;
+    }
+    .treat-detail-block h3 {
+      font-family: var(--font-heading);
+      color: var(--color-primary);
+      font-size: 1.4rem;
+      margin-bottom: 1rem;
+    }
+    .treat-detail-block ul { padding-left: 1.2rem; }
+    .treat-detail-block li { margin-bottom: 0.6rem; font-size: 0.97rem; }
+    .treat-detail-cta { text-align: center; margin-top: 3rem; }
+
+    /* 10b. DETALLE DE PROFESIONAL */
+    .profile-back { padding-top: 0; }
+    .profile-body { padding: 5rem 2rem 7rem; background-color: var(--color-bg); }
+    .profile-grid {
+      max-width: 950px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 3.5rem;
+      align-items: start;
+    }
+    .profile-photo { width: 100%; aspect-ratio: 3/4; border-radius: 6px 6px 6px 60px; overflow: hidden; box-shadow: 0 14px 30px rgba(26,54,45,0.08); }
+    .profile-photo img { width: 100%; height: 100%; object-fit: cover; }
+    .profile-content h2 { font-family: var(--font-heading); color: var(--color-primary); font-size: 2.2rem; margin-bottom: 0.6rem; }
+    .profile-block { margin-bottom: 2rem; }
+    .profile-block h4 { color: var(--color-accent); text-transform: uppercase; font-size: 0.78rem; letter-spacing: 1px; margin-bottom: 0.7rem; }
+    .profile-block ul { padding-left: 1.2rem; }
+    .profile-block li { margin-bottom: 0.4rem; font-size: 0.95rem; }
+
+    /* 14b. PRIMERA VISITA */
+    .first-visit { padding: 7rem 2rem; background-color: var(--color-bg); }
+    .steps-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 2rem; max-width: 1200px; margin: 3.5rem auto 0; }
+    .step-card { text-align: center; padding: 0 1rem; }
+    .step-num { font-family: var(--font-heading); font-style: italic; font-size: 2.2rem; color: var(--color-accent); margin-bottom: 1rem; }
+    .step-card h3 { font-family: var(--font-heading); font-size: 1.2rem; color: var(--color-primary); margin-bottom: 0.6rem; }
+    .step-card p { font-size: 0.92rem; }
+
+    /* 15b. FAQ */
+    .faq-section { padding: 5rem 2rem 7rem; background-color: var(--color-bg); }
+    .faq-list { max-width: 800px; margin: 0 auto; }
+    .faq-item { background: var(--color-white); border: 1px solid var(--color-nude); border-radius: 6px; margin-bottom: 1rem; overflow: hidden; }
+    .faq-question {
+      width: 100%;
+      background: none;
+      border: none;
+      text-align: left;
+      padding: 1.6rem 2rem;
+      font-family: var(--font-heading);
+      font-size: 1.1rem;
+      color: var(--color-primary);
+      cursor: pointer;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+    .faq-icon { font-size: 1.3rem; color: var(--color-accent); flex-shrink: 0; transition: var(--transition-smooth); }
+    .faq-item.open .faq-icon { transform: rotate(45deg); }
+    .faq-answer {
+      max-height: 0;
+      overflow: hidden;
+      transition: max-height 0.4s ease;
+      padding: 0 2rem;
+    }
+    .faq-item.open .faq-answer { max-height: 300px; padding: 0 2rem 1.8rem; }
+    .faq-answer p { font-size: 0.96rem; }
+
+    /* 16. BLOG */
+    .blog-section { padding: 5rem 2rem 7rem; background-color: var(--color-bg); }
+    .blog-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2rem; max-width: 1200px; margin: 0 auto; }
+    .blog-card {
+      background: var(--color-white);
+      border: 1px solid var(--color-nude);
+      border-radius: 6px;
+      overflow: hidden;
+      cursor: pointer;
+      transition: var(--transition-smooth);
+      display: flex;
+      flex-direction: column;
+    }
+    .blog-card:hover { box-shadow: 0 14px 30px rgba(26,54,45,0.08); transform: translateY(-4px); }
+    .blog-card-image { height: 190px; overflow: hidden; }
+    .blog-card-image img { width: 100%; height: 100%; object-fit: cover; }
+    .blog-card-content { padding: 1.8rem; flex-grow: 1; display: flex; flex-direction: column; }
+    .blog-card-meta { display: flex; gap: 0.8rem; align-items: center; margin-bottom: 0.9rem; }
+    .blog-tag { background-color: var(--color-nude); color: var(--color-primary); padding: 0.3rem 0.8rem; border-radius: 4px; font-size: 0.68rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.5px; }
+    .blog-date { font-size: 0.78rem; color: var(--color-text); }
+    .blog-card h3 { font-family: var(--font-heading); color: var(--color-primary); font-size: 1.25rem; margin-bottom: 0.7rem; line-height: 1.3; }
+    .blog-card-excerpt { font-size: 0.92rem; flex-grow: 1; }
+    .blog-card-footer { margin-top: 1.2rem; color: var(--color-accent); font-weight: 700; font-size: 0.74rem; text-transform: uppercase; letter-spacing: 1px; }
+
+    /* HOME blog preview */
+    .blog-preview { padding: 7rem 2rem; background-color: var(--color-white); }
+
+    /* Vista de artículo individual */
+    .article-body { padding: 5rem 2rem 7rem; background-color: var(--color-bg); }
+    .article-grid { max-width: 760px; margin: 0 auto; }
+    .article-meta { display: flex; gap: 0.8rem; align-items: center; margin-bottom: 1.5rem; }
+    .article-cover { width: 100%; border-radius: 6px; margin-bottom: 2.5rem; box-shadow: 0 14px 30px rgba(26,54,45,0.06); }
+    .article-content p { font-size: 1.05rem; margin-bottom: 1.4rem; }
+    .article-content h3 { font-family: var(--font-heading); color: var(--color-primary); font-size: 1.4rem; margin: 2rem 0 1rem; }
+    .article-content ul { padding-left: 1.3rem; margin-bottom: 1.4rem; }
+    .article-content li { font-size: 1.02rem; margin-bottom: 0.5rem; }
+    .article-author-box {
+      display: flex;
+      align-items: center;
+      gap: 1.2rem;
+      margin-top: 3rem;
+      padding: 1.6rem;
+      background: var(--color-white);
+      border: 1px solid var(--color-nude);
+      border-radius: 6px;
+    }
+    .article-author-photo { width: 56px; height: 56px; border-radius: 50%; overflow: hidden; flex-shrink: 0; }
+    .article-author-photo img { width: 100%; height: 100%; object-fit: cover; }
+    .article-author-name { font-family: var(--font-heading); color: var(--color-primary); font-size: 1.05rem; }
+    .article-author-role { font-size: 0.8rem; color: var(--color-accent); text-transform: uppercase; letter-spacing: 0.5px; font-weight: 700; }
+    .article-cta { text-align: center; margin-top: 3rem; }
+
+    /* 10. EQUIPO (página completa) */
+    .team { padding: 5rem 2rem 7rem; background-color: var(--color-white); }
+    .team-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 3rem; max-width: 1000px; margin: 0 auto; }
+    .team-card { display: flex; gap: 2rem; align-items: flex-start; }
+    .team-photo { width: 140px; height: 180px; border-radius: 4px 4px 4px 50px; overflow: hidden; flex-shrink: 0; box-shadow: 0 10px 25px rgba(26, 54, 45, 0.08); }
+    .team-photo img { width: 100%; height: 100%; object-fit: cover; }
+    .team-role { display: inline-block; background-color: var(--color-nude); color: var(--color-primary); padding: 0.3rem 0.8rem; border-radius: 4px; font-size: 0.7rem; font-weight: 700; text-transform: uppercase; margin-bottom: 0.7rem; letter-spacing: 1px; }
+    .team-name { font-family: var(--font-heading); color: var(--color-primary); font-size: 1.5rem; margin-bottom: 0.6rem; }
+    .team-desc { font-size: 0.93rem; color: var(--color-text); line-height: 1.6; }
+
+    /* HOME team summary (mini) */
+    .team-summary { padding: 7rem 2rem; background-color: var(--color-bg); }
+    .team-mini-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 1.5rem; max-width: 1200px; margin: 3.5rem auto 0; text-align: center; }
+    .team-mini-photo { width: 100%; aspect-ratio: 1/1; border-radius: 50%; overflow: hidden; margin-bottom: 1.2rem; box-shadow: 0 10px 25px rgba(26, 54, 45, 0.06); }
+    .team-mini-photo img { width: 100%; height: 100%; object-fit: cover; }
+    .team-mini-name { font-family: var(--font-heading); color: var(--color-primary); font-size: 1.15rem; margin-bottom: 0.3rem; }
+    .team-mini-role { font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.5px; color: var(--color-accent); font-weight: 700; }
+
+    /* 11. TESTIMONIOS */
+    .testimonials { padding: 7rem 2rem; background-color: var(--color-primary); color: var(--color-white); text-align: center; }
+    .testimonials-head h2 { font-family: var(--font-heading); font-size: 2.4rem; margin-bottom: 1rem; }
+    .testimonials-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 2.5rem; max-width: 1200px; margin: 3.5rem auto 0; }
+    .testimonial-card { background: rgba(255,255,255,0.04); padding: 2.5rem 2rem; border-radius: 6px; border: 1px solid rgba(255,255,255,0.12); position: relative; text-align: left; }
+    .testimonial-text { font-size: 0.97rem; }
+    .testimonial-author { font-weight: 700; color: var(--color-accent); text-transform: uppercase; font-size: 0.76rem; letter-spacing: 1px; margin-top: 1.2rem; display: block; }
+
+    /* 12. CTA banda (entre secciones, antes de contacto) */
+    .cta-band {
+      padding: 5rem 2rem;
+      background-color: var(--color-white);
+      text-align: center;
+      border-top: 1px solid var(--color-nude);
+      border-bottom: 1px solid var(--color-nude);
+    }
+    .cta-band h2 { font-family: var(--font-heading); font-size: 2.1rem; color: var(--color-primary); margin-bottom: 1.8rem; }
+
+    /* 13. CONTACTO */
+    .contact { padding: 5rem 2rem 7rem; background-color: var(--color-bg); }
+    .contact-container { max-width: 1100px; margin: 0 auto; display: grid; grid-template-columns: 1fr 1fr; gap: 0; background: var(--color-white); border-radius: 6px; overflow: hidden; box-shadow: 0 20px 50px rgba(0,0,0,0.05); border: 1px solid var(--color-nude); }
+    .contact-info { padding: 4rem; }
+    .contact-info h2 { font-family: var(--font-heading); color: var(--color-primary); font-size: 2.1rem; margin-bottom: 2rem; }
+    .info-item { margin-bottom: 2.4rem; }
+    .info-item h4 { color: var(--color-accent); text-transform: uppercase; font-size: 0.76rem; letter-spacing: 1px; margin-bottom: 0.4rem; }
+    .info-item p { font-size: 1.1rem; color: var(--color-primary); font-weight: 500; }
+    .map-box { min-height: 420px; width: 100%; }
+    .map-box iframe { width: 100%; height: 100%; border: none; filter: grayscale(100%); transition: 0.5s; }
+    .map-box iframe:hover { filter: grayscale(0%); }
+
+    /* 14. WHATSAPP + FOOTER */
+    .whatsapp-float { position: fixed; bottom: 30px; right: 30px; background-color: #25d366; width: 58px; height: 58px; border-radius: 50%; display: flex; align-items: center; justify-content: center; box-shadow: 0 10px 25px rgba(37, 211, 102, 0.3); z-index: 999; transition: var(--transition-smooth); }
+    .whatsapp-float:hover { transform: scale(1.08); }
+    .footer { padding: 4rem 2rem 2rem; background-color: var(--color-white); text-align: center; border-top: 1px solid var(--color-nude); }
+    .footer-nav { display: flex; justify-content: center; gap: 2rem; list-style: none; margin-bottom: 2rem; flex-wrap: wrap; }
+    .footer-nav button { background: none; border: none; cursor: pointer; font-family: var(--font-body); color: var(--color-primary); font-size: 0.85rem; text-transform: uppercase; letter-spacing: 1px; }
+    .footer-nav button:hover { color: var(--color-accent); }
+    .footer-logo img { height: 54px; width: auto; margin-bottom: 1.5rem; mix-blend-mode: multiply; }
+    .footer-copy { font-size: 0.92rem; color: var(--color-text); margin-bottom: 1rem; }
+    .footer-credits { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; font-size: 0.88rem; color: var(--color-text); }
+    .footer-credits p { display: flex; align-items: center; justify-content: center; flex-wrap: wrap; gap: 0.5rem; margin: 0; }
+    .sjv-logo { height: 20px; object-fit: contain; vertical-align: middle; }
+    .footer-credits strong { color: var(--color-primary); font-weight: 700; }
+    .separator { margin: 0 0.5rem; color: var(--color-accent); }
+    .footer-contact-link { color: var(--color-primary); text-decoration: underline; font-weight: 600; }
+    .footer-contact-link:hover { color: var(--color-accent); }
+
+    .animate-on-scroll { opacity: 0; transform: translateY(24px); transition: 0.8s ease-out; }
+    .animate-on-scroll.is-visible { opacity: 1; transform: translateY(0); }
+
+    /* 15. RESPONSIVE */
+    @media (max-width: 992px) {
+      body { overflow-x: hidden; }
+      .container { padding: 0 1.5rem; }
+
+      .nav-container { padding: 0 1.5rem; }
+      .logo img { height: 46px; }
+      .menu-toggle { display: flex; }
+      .nav-menu { position: fixed; top: 0; right: -100%; width: 82%; max-width: 320px; height: 100vh; background-color: var(--color-bg); flex-direction: column; justify-content: center; transition: var(--transition-smooth); box-shadow: -10px 0 30px rgba(0,0,0,0.15); padding: 2rem; }
+      .nav-menu.active { right: 0; }
+      .nav-list { flex-direction: column; text-align: center; gap: 2rem; }
+      .nav-link { font-size: 1.2rem; padding: 0.5rem 0; }
+      .nav-menu .btn-primary { margin-top: 1.5rem; width: 100%; text-align: center; }
+      .menu-toggle.active .bar:nth-child(1) { transform: translateY(5px) rotate(45deg); }
+      .menu-toggle.active .bar:nth-child(2) { opacity: 0; }
+      .menu-toggle.active .bar:nth-child(3) { transform: translateY(-5px) rotate(-45deg); }
+
+      .hero { height: auto; min-height: 100vh; padding-top: 120px; padding-bottom: 50px; }
+      .hero-overlay { padding: 0 1.5rem; }
+      .hero-eyebrow { font-size: 0.72rem; }
+      .hero-title { font-size: 2rem; margin-bottom: 1.1rem; }
+      .hero-text { font-size: 1.05rem; margin-bottom: 2rem; }
+      .hero-buttons { flex-direction: column; gap: 1rem; }
+      .hero-buttons a, .hero-buttons button { width: 100%; text-align: center; }
+
+      .page-header { padding: 7.5rem 1.5rem 2.5rem; }
+      .page-header h1 { font-size: 1.9rem; }
+      .page-header p { font-size: 1rem; }
+
+      .method, .about, .services-summary, .first-visit, .blog-preview, .team-summary, .testimonials, .treat-section, .treat-detail-body, .profile-body, .team, .faq-section, .blog-section, .article-body, .contact {
+        padding-top: 4rem;
+        padding-bottom: 4rem;
+        padding-left: 1.5rem;
+        padding-right: 1.5rem;
+      }
+      .method-head { margin-bottom: 2.8rem; }
+      .method-head h2 { font-size: 1.9rem; }
+
+      .about-grid, .services-grid, .team-grid, .team-mini-grid, .testimonials-grid, .contact-container, .treat-list { grid-template-columns: 1fr; }
+      .about-content h2 { font-size: 2rem; }
+      .team-card { flex-direction: column; align-items: center; text-align: center; }
+      .team-photo { width: 160px; height: 200px; }
+      .team-mini-grid { gap: 2rem; grid-template-columns: 1fr 1fr; }
+      .team-mini-photo { max-height: 140px; }
+      .about-image img { max-height: 280px; object-fit: cover; }
+
+      .treat-tabs { gap: 0.5rem; margin-bottom: 2.5rem; }
+      .treat-tab { padding: 0.7rem 1.3rem; font-size: 0.78rem; }
+      .treat-panel-head h2 { font-size: 1.8rem; }
+      .treat-item { padding: 1.3rem 1.4rem; }
+
+      .contact-container { border-radius: 14px; }
+      .contact-info { padding: 2.2rem 1.6rem; }
+      .contact-info h2 { font-size: 1.8rem; }
+      .map-box { min-height: 280px; }
+
+      .footer { padding: 3rem 1.5rem 2rem; }
+      .footer-nav { gap: 1.2rem 1.6rem; margin-bottom: 1.6rem; }
+      .footer-nav button { font-size: 0.78rem; padding: 0.4rem; }
+      .footer-logo img { height: 42px; }
+      .separator { display: none; }
+      .footer-credits p { font-size: 0.82rem; }
+
+      .profile-grid { grid-template-columns: 1fr; gap: 2rem; }
+      .profile-photo { max-width: 200px; margin: 0 auto; }
+      .profile-content h2 { font-size: 1.8rem; }
+      .steps-grid { grid-template-columns: 1fr 1fr; gap: 1.5rem; }
+      .treat-detail-block { padding: 1.6rem; }
+      .treat-detail-block h3 { font-size: 1.2rem; }
+      .blog-grid { grid-template-columns: 1fr; }
+      .article-author-box { flex-direction: column; text-align: center; }
+      .article-content h3 { font-size: 1.25rem; }
+
+      .whatsapp-float { width: 52px; height: 52px; bottom: 20px; right: 20px; }
+      .whatsapp-float img { width: 28px !important; }
+
+      .faq-question { padding: 1.3rem 1.5rem; font-size: 1rem; }
+      .faq-item.open .faq-answer { padding: 0 1.5rem 1.5rem; }
+    }
+
+    @media (max-width: 480px) {
+      .hero-title { font-size: 1.7rem; }
+      .method-head h2, .page-header h1 { font-size: 1.6rem; }
+      .step-num { font-size: 1.8rem; }
+      .steps-grid { grid-template-columns: 1fr; }
+      .testimonials-grid { gap: 1.5rem; }
+      .btn-primary, .btn-secondary { padding: 0.85rem 1.6rem; font-size: 0.85rem; }
+    }
+  </style>
+</head>
+<body id="body">
+
+  <a href="https://wa.me/34657862843" class="whatsapp-float" target="_blank" aria-label="Contactar por WhatsApp">
+    <img src="https://upload.wikimedia.org/wikipedia/commons/6/6b/WhatsApp.svg" style="width: 33px;" alt="WhatsApp" loading="lazy">
+  </a>
+
+  <header class="navbar scrolled" id="navbar">
+    <div class="nav-container">
+      <a href="#" class="logo" data-nav="home" aria-label="Ir a inicio"><img src="https://i.postimg.cc/3r9G4b6y/clinica-ossane.jpg" alt="Logo Ossane"></a>
+
+      <button class="menu-toggle" id="mobile-menu" aria-label="Abrir menú de navegación" aria-expanded="false">
+        <span class="bar"></span><span class="bar"></span><span class="bar"></span>
+      </button>
+
+      <nav class="nav-menu" id="nav-menu">
+        <ul class="nav-list">
+          <li><button class="nav-link" data-nav="home">Inicio</button></li>
+          <li><button class="nav-link" data-nav="tratamientos">Tratamientos</button></li>
+          <li><button class="nav-link" data-nav="equipo">Equipo</button></li>
+          <li><button class="nav-link" data-nav="blog">Blog</button></li>
+          <li><button class="nav-link" data-nav="faq">FAQ</button></li>
+          <li><button class="nav-link" data-nav="contacto">Contacto</button></li>
+        </ul>
+        <a href="https://wa.me/34657862843" target="_blank" rel="noopener" class="btn-primary">Pedir Cita</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+
+    <!-- ================= PÁGINA: HOME ================= -->
+    <section class="page active" id="page-home" data-page="home" role="region" aria-label="Inicio" tabindex="-1">
+
+      <div class="hero">
+        <div class="hero-slider">
+          <div class="slide active" style="background-image: url('https://i.postimg.cc/ZKpx9L84/sala.png');"></div>
+          <div class="slide" style="background-image: url('https://i.postimg.cc/w3838LMb/foto-pie.png');"></div>
+        </div>
+        <div class="hero-overlay">
+          <span class="hero-eyebrow">Clínica en Algemesí, Valencia</span>
+          <h1 class="hero-title">Fisioterapia y Osteopatía Avanzada</h1>
+          <p class="hero-text">Recuperamos tu bienestar y movimiento. Especialistas en salud integral, maternidad y desarrollo infantil.</p>
+          <div class="hero-buttons">
+            <a href="https://wa.me/34657862843" target="_blank" rel="noopener" class="btn-primary">Reserva tu cita</a>
+          </div>
+        </div>
+      </div>
+
+      <section class="method">
+        <div class="container">
+          <div class="method-head animate-on-scroll">
+            <span class="method-eyebrow">Especialidades</span>
+            <h2>Tres áreas, un mismo enfoque</h2>
+            <p>Cada paciente recibe un abordaje individualizado, desde la valoración inicial hasta la recuperación completa de su movimiento.</p>
+          </div>
+          <div class="services-grid">
+            <article class="service-card animate-on-scroll" data-nav="tratamientos" data-tab="fisio">
+              <div class="card-image"><img src="https://i.postimg.cc/w3838LMb/foto-pie.png" alt="Fisio" loading="lazy"></div>
+              <div class="card-content">
+                <h3>Fisioterapia y Osteopatía</h3>
+                <div class="pills-container"><span class="pill">Deportiva</span><span class="pill">Invasiva</span><span class="pill">INDIBA</span></div>
+                <p class="card-footer">Ver tratamientos →</p>
+              </div>
+            </article>
+            <article class="service-card animate-on-scroll" data-nav="tratamientos" data-tab="maternidad">
+              <div class="card-image"><img src="https://images.unsplash.com/photo-1531983412531-1f49a365ffed?auto=format&fit=crop&q=80&w=800" alt="Maternidad" loading="lazy"></div>
+              <div class="card-content">
+                <h3>Maternidad y Mujer</h3>
+                <div class="pills-container"><span class="pill">Embarazo</span><span class="pill">Postparto</span><span class="pill">Lactancia</span></div>
+                <p class="card-footer">Ver tratamientos →</p>
+              </div>
+            </article>
+            <article class="service-card animate-on-scroll" data-nav="tratamientos" data-tab="bebes">
+              <div class="card-image"><img src="https://i.postimg.cc/X7LmG3cF/bebe.png" alt="Bebé" loading="lazy"></div>
+              <div class="card-content">
+                <h3>Fisioterapia Bebés</h3>
+                <div class="pills-container"><span class="pill">Cólicos</span><span class="pill">Neurodesarrollo</span><span class="pill">Tortícolis</span></div>
+                <p class="card-footer">Ver tratamientos →</p>
+              </div>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <section class="about">
+        <div class="about-grid">
+          <div class="about-image animate-on-scroll">
+            <img src="https://i.postimg.cc/5N5Y8K6L/esqueleto.png" alt="Esencia Ossane" loading="lazy">
+          </div>
+          <div class="about-content animate-on-scroll">
+            <h2>Mucho más que un nombre: nuestra esencia</h2>
+            <p>El origen de nuestra marca reside en <strong>Osane</strong>, palabra vasca que significa <strong>salud, curar y sanar</strong>. Es la base de nuestra filosofía: tratar el cuerpo desde la raíz para devolverle su equilibrio natural.</p>
+            <p>Esa doble «S» que nos define representa la unión de las manos de <span class="highlight-ss">Salut</span> y <span class="highlight-ss">Sergio</span>, fundadores y profesionales dedicados a mejorar tu calidad de vida.</p>
+            <p>Dos visiones unidas para ofrecerte una fisioterapia humana, moderna y de máxima calidad en Algemesí.</p>
+          </div>
+        </div>
+      </section>
+
+      <section class="team-summary">
+        <div class="container">
+          <div class="method-head animate-on-scroll">
+            <span class="method-eyebrow">Equipo</span>
+            <h2>Las manos detrás de Ossane</h2>
+          </div>
+          <div class="team-mini-grid">
+            <div class="team-mini-card animate-on-scroll" data-profile="salut" style="cursor:pointer;">
+              <div class="team-mini-photo"><img src="https://i.postimg.cc/dVcnnfs6/salut.png" alt="Salut Morales" loading="lazy"></div>
+              <h3 class="team-mini-name">Salut Morales</h3>
+              <span class="team-mini-role">Co-Fundadora</span>
+            </div>
+            <div class="team-mini-card animate-on-scroll" data-profile="sergio" style="cursor:pointer;">
+              <div class="team-mini-photo"><img src="https://i.postimg.cc/zvXYLfMG/sergio.png" alt="Sergio" loading="lazy"></div>
+              <h3 class="team-mini-name">Sergio</h3>
+              <span class="team-mini-role">Co-Fundador</span>
+            </div>
+            <div class="team-mini-card animate-on-scroll" data-profile="neus" style="cursor:pointer;">
+              <div class="team-mini-photo"><img src="https://i.postimg.cc/2jJ0L6gd/Captura-de-pantalla-2026-04-13-005529.png" alt="Neus Casasús" loading="lazy"></div>
+              <h3 class="team-mini-name">Neus Casasús</h3>
+              <span class="team-mini-role">Fisioterapeuta</span>
+            </div>
+            <div class="team-mini-card animate-on-scroll" data-profile="berna" style="cursor:pointer;">
+              <div class="team-mini-photo"><img src="https://i.postimg.cc/Bbtw9PkQ/berna.png" alt="Berna" loading="lazy"></div>
+              <h3 class="team-mini-name">Berna</h3>
+              <span class="team-mini-role">Fisioterapeuta</span>
+            </div>
+          </div>
+          <div style="text-align:center; margin-top: 3.5rem;">
+            <button class="btn-secondary" data-nav="equipo">Conoce al equipo completo</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="first-visit">
+        <div class="container">
+          <div class="method-head animate-on-scroll">
+            <span class="method-eyebrow">Antes de venir</span>
+            <h2>Tu primera visita, paso a paso</h2>
+            <p>Para que sepas exactamente qué esperar la primera vez que pises la clínica.</p>
+          </div>
+          <div class="steps-grid">
+            <div class="step-card animate-on-scroll">
+              <div class="step-num">01</div>
+              <h3>Reserva tu cita</h3>
+              <p>Por WhatsApp o teléfono, en menos de 5 minutos te confirmamos día y hora.</p>
+            </div>
+            <div class="step-card animate-on-scroll">
+              <div class="step-num">02</div>
+              <h3>Entrevista clínica</h3>
+              <p>Hablamos de tu historial, tus síntomas y tus objetivos antes de tocarte.</p>
+            </div>
+            <div class="step-card animate-on-scroll">
+              <div class="step-num">03</div>
+              <h3>Valoración física</h3>
+              <p>Exploramos movilidad, fuerza y zonas de dolor para dar con la causa real.</p>
+            </div>
+            <div class="step-card animate-on-scroll">
+              <div class="step-num">04</div>
+              <h3>Plan de tratamiento</h3>
+              <p>Sales con un diagnóstico claro y un plan de sesiones adaptado a ti.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="testimonials">
+        <div class="container">
+          <div class="testimonials-head animate-on-scroll">
+            <h2>La confianza de nuestros pacientes</h2>
+          </div>
+          <div class="testimonials-grid">
+            <div class="testimonial-card animate-on-scroll">
+              <p class="testimonial-text">Excelentes profesionales, tanto Sergio como Salut. Trato inmejorable y resultados desde la primera sesión. Clínica impecable.</p>
+              <span class="testimonial-author">María G.</span>
+            </div>
+            <div class="testimonial-card animate-on-scroll">
+              <p class="testimonial-text">Llevé a mi bebé por cólicos y el cambio fue increíble. Salut tiene una mano especial con los más pequeños. Muy agradecidos.</p>
+              <span class="testimonial-author">Laura R.</span>
+            </div>
+            <div class="testimonial-card animate-on-scroll">
+              <p class="testimonial-text">Grandes expertos en fisioterapia deportiva e invasiva. Sergio me ayudó a recuperar una lesión de rodilla de forma impecable.</p>
+              <span class="testimonial-author">Carlos M.</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="blog-preview">
+        <div class="container">
+          <div class="method-head animate-on-scroll">
+            <span class="method-eyebrow">Blog</span>
+            <h2>Consejos de nuestro equipo</h2>
+            <p>Artículos breves para resolver dudas frecuentes sobre salud, movimiento y maternidad.</p>
+          </div>
+          <div class="blog-grid" id="blog-grid-home"></div>
+          <div style="text-align:center; margin-top: 3.5rem;">
+            <button class="btn-secondary" data-nav="blog">Ver todos los artículos</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="cta-band">
+        <div class="container">
+          <h2>¿Empezamos a cuidar tu salud?</h2>
+          <a href="https://wa.me/34657862843" target="_blank" rel="noopener" class="btn-primary">Pedir cita ahora</a>
+        </div>
+      </section>
+
+    </section>
+
+    <!-- ================= PÁGINA: TRATAMIENTOS ================= -->
+    <section class="page" id="page-tratamientos" data-page="tratamientos" role="region" aria-label="Tratamientos" tabindex="-1">
+      <div class="page-header">
+        <span class="page-eyebrow">Nuestros servicios</span>
+        <h1>Tratamientos</h1>
+        <p>Tres especialidades, un mismo compromiso: acompañarte en cada etapa de tu salud y la de tu familia.</p>
+      </div>
+
+      <div class="treat-section">
+        <div class="container">
+          <div class="treat-tabs">
+            <button class="treat-tab active" data-tab="fisio">Fisioterapia y Osteopatía</button>
+            <button class="treat-tab" data-tab="maternidad">Maternidad y Mujer</button>
+            <button class="treat-tab" data-tab="bebes">Fisioterapia Bebés</button>
+          </div>
+
+          <div class="treat-panel active" data-tab="fisio">
+            <div class="treat-panel-head">
+              <h2>Fisioterapia y Osteopatía</h2>
+              <p>Tratamiento integral del dolor y recuperación funcional, combinando terapia manual, técnicas invasivas y tecnología avanzada.</p>
+            </div>
+            <div class="treat-list">
+              <button class="treat-item" data-treat="fisio-deportiva"><span class="mark">—</span><span class="label">Fisioterapia Deportiva</span></button>
+              <button class="treat-item" data-treat="fisio-pediatrica"><span class="mark">—</span><span class="label">Fisioterapia Pediátrica</span></button>
+              <button class="treat-item" data-treat="fisio-domicilio"><span class="mark">—</span><span class="label">Fisioterapia a Domicilio</span></button>
+              <button class="treat-item" data-treat="dolor"><span class="mark">—</span><span class="label">Tratamiento del Dolor</span></button>
+              <button class="treat-item" data-treat="suelo-pelvico"><span class="mark">—</span><span class="label">Fisioterapia Suelo Pélvico</span></button>
+              <button class="treat-item" data-treat="puncion-seca"><span class="mark">—</span><span class="label">Punción Seca</span></button>
+              <button class="treat-item" data-treat="postcirugia"><span class="mark">—</span><span class="label">Postcirugías y Traumatismos</span></button>
+              <button class="treat-item" data-treat="invasiva"><span class="mark">—</span><span class="label">Fisioterapia Invasiva</span></button>
+              <button class="treat-item" data-treat="lesiones"><span class="mark">—</span><span class="label">Recuperación de Lesiones</span></button>
+              <button class="treat-item" data-treat="tendinopatias"><span class="mark">—</span><span class="label">Tendinopatías</span></button>
+              <button class="treat-item" data-treat="drenaje"><span class="mark">—</span><span class="label">Drenaje Linfático</span></button>
+              <button class="treat-item" data-treat="dolor-cronico"><span class="mark">—</span><span class="label">Dolor Crónico</span></button>
+              <button class="treat-item" data-treat="indiba"><span class="mark">—</span><span class="label">Terapia INDIBA</span></button>
+            </div>
+          </div>
+
+          <div class="treat-panel" data-tab="maternidad">
+            <div class="treat-panel-head">
+              <h2>Maternidad y Mujer</h2>
+              <p>Un espacio de referencia para el cuidado de la mujer en todas sus etapas: embarazo, parto y postparto.</p>
+            </div>
+            <div class="treat-list">
+              <button class="treat-item" data-treat="suelo-pelvico"><span class="mark">—</span><span class="label">Fisioterapia Suelo Pélvico</span></button>
+              <button class="treat-item" data-treat="lactancia"><span class="mark">—</span><span class="label">Asesoría de Lactancia</span></button>
+              <button class="treat-item" data-treat="postparto"><span class="mark">—</span><span class="label">Recuperación Postparto</span></button>
+              <button class="treat-item" data-treat="nutricion"><span class="mark">—</span><span class="label">Nutrición Especializada</span></button>
+              <button class="treat-item" data-treat="preparacion-parto"><span class="mark">—</span><span class="label">Preparación al Parto</span></button>
+              <button class="treat-item" data-treat="dolor-embarazo"><span class="mark">—</span><span class="label">Dolores en el Embarazo</span></button>
+              <button class="treat-item" data-treat="diastasis"><span class="mark">—</span><span class="label">Trabajo Abdominal y Diástasis</span></button>
+              <button class="treat-item" data-treat="cicatrices"><span class="mark">—</span><span class="label">Cicatrices de Cesárea</span></button>
+              <button class="treat-item" data-treat="porteo"><span class="mark">—</span><span class="label">Porteo</span></button>
+              <button class="treat-item" data-treat="incontinencias"><span class="mark">—</span><span class="label">Incontinencias</span></button>
+            </div>
+          </div>
+
+          <div class="treat-panel" data-tab="bebes">
+            <div class="treat-panel-head">
+              <h2>Fisioterapia Bebés</h2>
+              <p>Desarrollo saludable del recién nacido, con un enfoque suave y especializado en cada visita.</p>
+            </div>
+            <div class="treat-list">
+              <button class="treat-item" data-treat="fisio-pediatrica"><span class="mark">—</span><span class="label">Fisioterapia Pediátrica</span></button>
+              <button class="treat-item" data-treat="orofacial"><span class="mark">—</span><span class="label">Fisioterapia Orofacial</span></button>
+              <button class="treat-item" data-treat="fisio-lactancia"><span class="mark">—</span><span class="label">Fisioterapia en Lactancia</span></button>
+              <button class="treat-item" data-treat="neurodesarrollo"><span class="mark">—</span><span class="label">Valoración del Neurodesarrollo</span></button>
+              <button class="treat-item" data-treat="osteopatia-pediatrica"><span class="mark">—</span><span class="label">Osteopatía Pediátrica</span></button>
+              <button class="treat-item" data-treat="digestivas"><span class="mark">—</span><span class="label">Alteraciones Digestivas</span></button>
+              <button class="treat-item" data-treat="anquiloglosias"><span class="mark">—</span><span class="label">Anquiloglosias</span></button>
+              <button class="treat-item" data-treat="desarrollo-motor"><span class="mark">—</span><span class="label">Desarrollo Motor</span></button>
+              <button class="treat-item" data-treat="torticolis"><span class="mark">—</span><span class="label">Tortícolis</span></button>
+              <button class="treat-item" data-treat="deformidades"><span class="mark">—</span><span class="label">Deformidades Craneales</span></button>
+              <button class="treat-item" data-treat="porteo-ergonomico"><span class="mark">—</span><span class="label">Porteo Ergonómico</span></button>
+            </div>
+          </div>
+
+          <div style="text-align:center; margin-top: 4.5rem;">
+            <a href="https://wa.me/34657862843" target="_blank" rel="noopener" class="btn-primary">Consulta tu caso</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PÁGINA: DETALLE DE TRATAMIENTO (genérica, rellenada por JS) ================= -->
+    <section class="page" id="page-treat-detail" data-page="treat-detail" role="region" aria-label="Detalle de tratamiento" tabindex="-1">
+      <div class="page-header" style="text-align:left; padding-bottom: 2.5rem;">
+        <div class="container" style="padding:0;">
+          <button class="detail-back" data-nav="tratamientos">← Volver a tratamientos</button>
+          <div>
+            <span class="page-eyebrow" id="td-eyebrow">Tratamiento</span>
+            <h1 id="td-title" style="font-size: 2.4rem;">—</h1>
+            <p id="td-intro" style="margin:0;">—</p>
+          </div>
+        </div>
+      </div>
+      <div class="treat-detail-body">
+        <div class="treat-detail-grid">
+          <div class="treat-detail-block">
+            <h3>¿En qué consiste?</h3>
+            <p id="td-description">—</p>
+          </div>
+          <div class="treat-detail-block">
+            <h3>¿Para quién está indicado?</h3>
+            <ul id="td-indicated"></ul>
+          </div>
+          <div class="treat-detail-block">
+            <h3>Qué incluye la sesión</h3>
+            <ul id="td-includes"></ul>
+          </div>
+          <div class="treat-detail-cta">
+            <a href="https://wa.me/34657862843" target="_blank" rel="noopener" class="btn-primary">Pedir cita para este tratamiento</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PÁGINA: PERFIL DE PROFESIONAL (genérica, rellenada por JS) ================= -->
+    <section class="page" id="page-profile" data-page="profile" role="region" aria-label="Perfil de profesional" tabindex="-1">
+      <div class="page-header" style="text-align:left; padding-bottom: 2.5rem;">
+        <div class="container" style="padding:0;">
+          <button class="detail-back" data-nav="equipo">← Volver al equipo</button>
+        </div>
+      </div>
+      <div class="profile-body">
+        <div class="profile-grid">
+          <div class="profile-photo"><img id="pf-photo" src="" alt=""></div>
+          <div class="profile-content">
+            <span class="team-role" id="pf-role">—</span>
+            <h2 id="pf-name">—</h2>
+            <p id="pf-desc" style="margin-bottom: 2rem;">—</p>
+            <div class="profile-block">
+              <h4>Formación</h4>
+              <ul id="pf-education"></ul>
+            </div>
+            <div class="profile-block">
+              <h4>Áreas de especialización</h4>
+              <ul id="pf-specialties"></ul>
+            </div>
+            <a href="https://wa.me/34657862843" target="_blank" rel="noopener" class="btn-primary">Pedir cita con este profesional</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PÁGINA: EQUIPO ================= -->
+    <section class="page" id="page-equipo" data-page="equipo" role="region" aria-label="Equipo" tabindex="-1">
+      <div class="page-header">
+        <span class="page-eyebrow">Nuestro equipo</span>
+        <h1>Quiénes somos</h1>
+        <p>Un equipo de profesionales con distintas especialidades, unidos por la misma filosofía de cuidado.</p>
+      </div>
+
+      <div class="team">
+        <div class="team-grid">
+          <article class="team-card" data-profile="salut" style="cursor:pointer;">
+            <div class="team-photo"><img src="https://i.postimg.cc/dVcnnfs6/salut.png" alt="Salut Morales" loading="lazy"></div>
+            <div>
+              <span class="team-role">Co-Fundadora</span>
+              <h3 class="team-name">Salut Morales</h3>
+              <p class="team-desc">Fisioterapeuta y Osteópata con más de una década de experiencia clínica. Especializada en pediatría y salud femenina, lidera el área de desarrollo infantil con una visión integral del bienestar.</p>
+            </div>
+          </article>
+          <article class="team-card" data-profile="sergio" style="cursor:pointer;">
+            <div class="team-photo"><img src="https://i.postimg.cc/zvXYLfMG/sergio.png" alt="Sergio" loading="lazy"></div>
+            <div>
+              <span class="team-role">Co-Fundador</span>
+              <h3 class="team-name">Sergio</h3>
+              <p class="team-desc">Fisioterapeuta por vocación y experto en movimiento. Especialista en fisioterapia invasiva y ejercicio terapéutico, combina la terapia manual con su labor como instructor de Pilates.</p>
+            </div>
+          </article>
+          <article class="team-card" data-profile="neus" style="cursor:pointer;">
+            <div class="team-photo"><img src="https://i.postimg.cc/2jJ0L6gd/Captura-de-pantalla-2026-04-13-005529.png" alt="Neus Casasús" loading="lazy"></div>
+            <div>
+              <span class="team-role">Fisioterapeuta</span>
+              <h3 class="team-name">Neus Casasús</h3>
+              <p class="team-desc">Especialista en Suelo Pélvico y ejercicio terapéutico. Acompaña a nuestras pacientes en la etapa vital del pre y postparto, además de ser experta en la readaptación de lesiones deportivas.</p>
+            </div>
+          </article>
+          <article class="team-card" data-profile="berna" style="cursor:pointer;">
+            <div class="team-photo"><img src="https://i.postimg.cc/Bbtw9PkQ/berna.png" alt="Berna" loading="lazy"></div>
+            <div>
+              <span class="team-role">Fisioterapeuta</span>
+              <h3 class="team-name">Berna</h3>
+              <p class="team-desc">Apasionado del movimiento como medicina, es experto en terapia manual y fisioterapia invasiva. Su enfoque se centra en adaptar cada tratamiento al proceso vital del paciente.</p>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PÁGINA: PREGUNTAS FRECUENTES ================= -->
+    <section class="page" id="page-faq" data-page="faq" role="region" aria-label="Preguntas frecuentes" tabindex="-1">
+      <div class="page-header">
+        <span class="page-eyebrow">Resolvemos tus dudas</span>
+        <h1>Preguntas Frecuentes</h1>
+        <p>Lo que más nos preguntan los pacientes antes de su primera visita.</p>
+      </div>
+      <div class="faq-section">
+        <div class="faq-list">
+          <div class="faq-item">
+            <button class="faq-question">¿Necesito derivación médica para venir? <span class="faq-icon">+</span></button>
+            <div class="faq-answer"><p>No es necesario. Puedes reservar directamente con nosotros sin pasar antes por tu médico, salvo que tu mutua o seguro lo requiera expresamente.</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question">¿Cuánto dura la primera sesión? <span class="faq-icon">+</span></button>
+            <div class="faq-answer"><p>La primera visita suele durar entre 45 y 60 minutos, ya que incluye entrevista clínica, valoración física completa y diseño del plan de tratamiento.</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question">¿Trabajáis con seguros médicos? <span class="faq-icon">+</span></button>
+            <div class="faq-answer"><p>Sí, trabajamos con las principales compañías de seguros de salud. Escríbenos por WhatsApp indicando tu aseguradora y te confirmamos la cobertura.</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question">¿Cuántas sesiones suelo necesitar? <span class="faq-icon">+</span></button>
+            <div class="faq-answer"><p>Depende totalmente del caso. Tras la valoración inicial te damos una estimación realista de número de sesiones y frecuencia recomendada.</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question">¿Atendéis a bebés desde qué edad? <span class="faq-icon">+</span></button>
+            <div class="faq-answer"><p>Atendemos a recién nacidos desde las primeras semanas de vida, especialmente para valoración de neurodesarrollo, tortícolis y cólicos.</p></div>
+          </div>
+          <div class="faq-item">
+            <button class="faq-question">¿Puedo cancelar o cambiar mi cita? <span class="faq-icon">+</span></button>
+            <div class="faq-answer"><p>Por supuesto. Te pedimos avisar con al menos 24 horas de antelación por WhatsApp o teléfono para poder reorganizar la agenda.</p></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= PÁGINA: BLOG ================= -->
+    <section class="page" id="page-blog" data-page="blog" role="region" aria-label="Blog" tabindex="-1">
+      <div class="page-header">
+        <span class="page-eyebrow">Recursos y consejos</span>
+        <h1>Blog</h1>
+        <p>Artículos escritos por nuestro equipo para ayudarte a entender mejor tu cuerpo y tu salud.</p>
+      </div>
+      <div class="blog-section">
+        <div class="blog-grid" id="blog-grid"></div>
+      </div>
+    </section>
+
+    <!-- ================= PÁGINA: ARTÍCULO (genérica, rellenada por JS) ================= -->
+    <section class="page" id="page-article" data-page="article" role="region" aria-label="Artículo del blog" tabindex="-1">
+      <div class="page-header" style="text-align:left; padding-bottom: 2.5rem;">
+        <div class="container" style="padding:0;">
+          <button class="detail-back" data-nav="blog">← Volver al blog</button>
+          <div class="article-meta">
+            <span class="blog-tag" id="art-tag">Categoría</span>
+            <span class="blog-date" id="art-date">—</span>
+          </div>
+          <h1 id="art-title" style="font-size: 2.3rem;">—</h1>
+        </div>
+      </div>
+      <div class="article-body">
+        <div class="article-grid">
+          <img class="article-cover" id="art-cover" src="" alt="">
+          <div class="article-content" id="art-content"></div>
+          <div class="article-author-box">
+            <div class="article-author-photo"><img id="art-author-photo" src="" alt=""></div>
+            <div>
+              <div class="article-author-name" id="art-author-name">—</div>
+              <div class="article-author-role" id="art-author-role">—</div>
+            </div>
+          </div>
+          <div class="article-cta">
+            <a href="https://wa.me/34657862843" target="_blank" rel="noopener" class="btn-primary">¿Tienes dudas? Escríbenos</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="page" id="page-contacto" data-page="contacto" role="region" aria-label="Contacto" tabindex="-1">
+      <div class="page-header">
+        <span class="page-eyebrow">Contacto</span>
+        <h1>Hablemos</h1>
+        <p>Nos encontramos en Algemesí. Escríbenos o pide tu cita directamente por WhatsApp.</p>
+      </div>
+
+      <div class="contact">
+        <div class="contact-container">
+          <div class="contact-info">
+            <h2>Datos de contacto</h2>
+            <div class="info-item"><h4>Ubicación</h4><p>Av. del País Valencià, 130<br>46680 Algemesí, Valencia</p></div>
+            <div class="info-item"><h4>Teléfono</h4><p>657 86 28 43</p></div>
+            <div class="info-item"><h4>Horario de atención</h4><p>Lunes a Viernes: 9:30 – 21:00<br>Sábados y Domingos: Cerrado</p></div>
+            <a href="https://wa.me/34657862843" target="_blank" rel="noopener" class="btn-primary" style="margin-top: 0.5rem;">Solicitar Cita</a>
+          </div>
+          <div class="map-box">
+            <iframe src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3089.467812836262!2d-0.43940172346914565!3d39.18664187166345!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0xd619445258f44d5%3A0xc39f96b997931086!2sAv.%20del%20Pa%C3%ADs%20Valenci%C3%A0%2C%20130%2C%2046680%20Algemes%C3%AD%2C%20Valencia!5e0!3m2!1ses!2ses!4v1712960000000!5m2!1ses!2ses" allowfullscreen="" loading="lazy" title="Mapa de ubicación de la clínica"></iframe>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="footer">
+    <ul class="footer-nav">
+      <li><button data-nav="home">Inicio</button></li>
+      <li><button data-nav="tratamientos">Tratamientos</button></li>
+      <li><button data-nav="equipo">Equipo</button></li>
+      <li><button data-nav="blog">Blog</button></li>
+      <li><button data-nav="faq">FAQ</button></li>
+      <li><button data-nav="contacto">Contacto</button></li>
+    </ul>
+    <div class="footer-logo"><img src="https://i.postimg.cc/3r9G4b6y/clinica-ossane.jpg" alt="Ossane Clinic" loading="lazy"></div>
+    <div class="footer-bottom">
+      <p class="footer-copy">© 2026 Clínica Ossane. Algemesí, Valencia.</p>
+      <div class="footer-credits">
+        <p>
+          Web diseñada por <img src="https://i.postimg.cc/C14fvzm9/sjvstudio-removebg-preview.png" alt="SJV Studio" class="sjv-logo" loading="lazy"> <strong>SJV Studio</strong>
+          <span class="separator">|</span>
+          ¿Quieres una web como esta? <a href="mailto:sjvstudio.contacto@gmail.com" class="footer-contact-link">¡Contáctanos!</a>
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <script>
+    // ---------- DATOS DE TRATAMIENTOS (editable) ----------
+    const TREATMENTS = {
+      'fisio-deportiva': { eyebrow: 'Fisioterapia y Osteopatía', title: 'Fisioterapia Deportiva', intro: 'Prevención y recuperación de lesiones para deportistas de cualquier nivel.', description: 'Trabajamos tanto en la prevención de lesiones como en la recuperación funcional tras una lesión deportiva, combinando terapia manual, ejercicio activo y reeducación del movimiento para que vuelvas a tu actividad con seguridad.', indicated: ['Deportistas amateur y profesionales', 'Personas con lesiones musculares o articulares', 'Quien busca mejorar su rendimiento físico'], includes: ['Valoración biomecánica', 'Terapia manual y movilización articular', 'Ejercicio terapéutico guiado', 'Pautas de prevención personalizadas'] },
+      'fisio-pediatrica': { eyebrow: 'Fisioterapia Pediátrica', title: 'Fisioterapia Pediátrica', intro: 'Acompañamiento especializado en el desarrollo motor de bebés y niños.', description: 'Valoramos y tratamos alteraciones del desarrollo motor, tono muscular y posturas asimétricas en bebés y niños, con técnicas suaves adaptadas a cada edad.', indicated: ['Bebés con asimetrías posturales', 'Niños con retraso motor', 'Recién nacidos en revisión rutinaria'], includes: ['Valoración del desarrollo psicomotor', 'Técnicas manuales suaves', 'Pautas para familias'] },
+      'fisio-domicilio': { eyebrow: 'Fisioterapia y Osteopatía', title: 'Fisioterapia a Domicilio', intro: 'Llevamos el tratamiento a tu casa cuando desplazarte no es una opción.', description: 'Para pacientes con movilidad reducida, postoperatorios complejos o simplemente por comodidad, desplazamos nuestro servicio a tu domicilio manteniendo la misma calidad de tratamiento.', indicated: ['Personas con movilidad reducida', 'Postoperatorios recientes', 'Pacientes de edad avanzada'], includes: ['Valoración en el propio domicilio', 'Material portátil especializado', 'Seguimiento continuado'] },
+      'dolor': { eyebrow: 'Fisioterapia y Osteopatía', title: 'Tratamiento del Dolor', intro: 'Abordaje integral del dolor agudo y crónico desde la raíz del problema.', description: 'Combinamos terapia manual, ejercicio y educación en neurociencia del dolor para reducir tu malestar y devolverte funcionalidad real, no solo alivio temporal.', indicated: ['Dolor de espalda, cuello u hombro', 'Dolor persistente sin causa clara', 'Personas que ya han probado otros tratamientos sin éxito'], includes: ['Entrevista clínica detallada', 'Terapia manual', 'Educación en neurociencia del dolor'] },
+      'suelo-pelvico': { eyebrow: 'Maternidad y Mujer', title: 'Fisioterapia Suelo Pélvico', intro: 'Cuidado especializado de la musculatura del suelo pélvico en cualquier etapa.', description: 'Valoramos y tratamos disfunciones del suelo pélvico relacionadas con el embarazo, postparto, incontinencias o dolor pélvico, con un enfoque cercano y respetuoso.', indicated: ['Mujeres embarazadas o en postparto', 'Personas con incontinencia urinaria', 'Dolor pélvico de cualquier origen'], includes: ['Valoración funcional del suelo pélvico', 'Reeducación muscular', 'Pautas de ejercicio específico'] },
+      'puncion-seca': { eyebrow: 'Fisioterapia y Osteopatía', title: 'Punción Seca', intro: 'Técnica invasiva para liberar puntos gatillo musculares.', description: 'Mediante agujas de fisioterapia desactivamos puntos gatillo miofasciales responsables de dolor referido y contracturas persistentes.', indicated: ['Contracturas musculares persistentes', 'Dolor referido por puntos gatillo', 'Tensión muscular crónica'], includes: ['Valoración de puntos gatillo', 'Sesión de punción seca', 'Recomendaciones post-tratamiento'] },
+      'postcirugia': { eyebrow: 'Fisioterapia y Osteopatía', title: 'Postcirugías y Traumatismos', intro: 'Recuperación funcional guiada tras cirugía o traumatismo.', description: 'Acompañamos el proceso de recuperación tras una intervención quirúrgica o un traumatismo, trabajando movilidad, fuerza y cicatrización de forma progresiva y segura.', indicated: ['Pacientes postoperados', 'Fracturas en fase de recuperación', 'Esguinces y traumatismos'], includes: ['Valoración post-quirúrgica', 'Plan de recuperación progresivo', 'Trabajo de cicatriz si procede'] },
+      'invasiva': { eyebrow: 'Fisioterapia y Osteopatía', title: 'Fisioterapia Invasiva', intro: 'Técnicas con aguja para tratar el tejido en profundidad.', description: 'Incluye punción seca y otras técnicas invasivas ecoguiadas que permiten actuar directamente sobre el tejido afectado con gran precisión.', indicated: ['Tendinopatías resistentes', 'Contracturas profundas', 'Dolor muscular localizado'], includes: ['Valoración ecográfica si procede', 'Técnica invasiva precisa', 'Seguimiento de la evolución'] },
+      'lesiones': { eyebrow: 'Fisioterapia y Osteopatía', title: 'Recuperación de Lesiones', intro: 'Vuelve a moverte sin miedo tras una lesión.', description: 'Diseñamos un proceso de recuperación progresivo, desde la fase aguda hasta la vuelta completa a tu actividad habitual o deportiva.', indicated: ['Esguinces y roturas musculares', 'Lesiones articulares', 'Deportistas en fase de retorno a la actividad'], includes: ['Valoración de la lesión', 'Plan de recuperación por fases', 'Ejercicio progresivo'] },
+      'tendinopatias': { eyebrow: 'Fisioterapia y Osteopatía', title: 'Tendinopatías', intro: 'Tratamiento específico para el dolor tendinoso persistente.', description: 'Las tendinopatías requieren un abordaje progresivo de carga. Combinamos técnicas manuales, ejercicio excéntrico y, si procede, INDIBA para acelerar la recuperación del tendón.', indicated: ['Tendinitis de hombro, codo o rodilla', 'Dolor tendinoso de larga evolución', 'Deportistas con sobrecarga'], includes: ['Valoración funcional del tendón', 'Ejercicio excéntrico progresivo', 'Terapia complementaria con INDIBA'] },
+      'drenaje': { eyebrow: 'Fisioterapia y Osteopatía', title: 'Drenaje Linfático', intro: 'Técnica manual suave para reducir la inflamación y mejorar la circulación.', description: 'El drenaje linfático manual estimula el sistema linfático para reducir edemas, pesadez y favorecer la recuperación postquirúrgica o tras un embarazo.', indicated: ['Postoperatorios con inflamación', 'Retención de líquidos en piernas', 'Recuperación postparto'], includes: ['Valoración del edema', 'Sesión de drenaje manual', 'Pautas de cuidado en casa'] },
+      'dolor-cronico': { eyebrow: 'Fisioterapia y Osteopatía', title: 'Dolor Crónico', intro: 'Un programa completo para entender y gestionar el dolor persistente.', description: 'El dolor crónico requiere un abordaje distinto al dolor agudo. Trabajamos desde la educación en neurociencia del dolor junto con ejercicio terapéutico gradual y seguimiento cercano.', indicated: ['Dolor de más de 3 meses de evolución', 'Fibromialgia y dolor generalizado', 'Pacientes que no han mejorado con otros tratamientos'], includes: ['Entrevista biopsicosocial completa', 'Educación en neurociencia del dolor', 'Programa de ejercicio progresivo'] },
+      'indiba': { eyebrow: 'Fisioterapia y Osteopatía', title: 'Terapia INDIBA', intro: 'Tecnología de radiofrecuencia para acelerar la recuperación celular.', description: 'INDIBA estimula la regeneración natural del tejido a nivel celular, reduciendo el dolor y la inflamación y acelerando los tiempos de recuperación en combinación con terapia manual.', indicated: ['Lesiones musculares y tendinosas', 'Procesos inflamatorios', 'Recuperación deportiva avanzada'], includes: ['Valoración de la zona a tratar', 'Sesión de radiofrecuencia INDIBA', 'Combinación con terapia manual'] },
+      'lactancia': { eyebrow: 'Maternidad y Mujer', title: 'Asesoría de Lactancia', intro: 'Acompañamiento profesional en el proceso de lactancia materna.', description: 'Resolvemos dudas y dificultades durante la lactancia, desde el agarre hasta posibles molestias, para que la experiencia sea lo más cómoda posible para madre y bebé.', indicated: ['Madres en periodo de lactancia', 'Dificultades de agarre', 'Molestias o dolor durante la toma'], includes: ['Valoración de la toma', 'Pautas posturales', 'Seguimiento del proceso'] },
+      'postparto': { eyebrow: 'Maternidad y Mujer', title: 'Recuperación Postparto', intro: 'Recupera tu cuerpo tras el parto con un plan adaptado a ti.', description: 'Acompañamos la recuperación física tras el parto, trabajando suelo pélvico, abdomen y postura general, respetando los tiempos naturales de cada mujer.', indicated: ['Mujeres en las primeras semanas postparto', 'Recuperación tras cesárea', 'Vuelta progresiva al ejercicio'], includes: ['Valoración postparto integral', 'Trabajo de suelo pélvico y abdomen', 'Plan de retorno al ejercicio'] },
+      'nutricion': { eyebrow: 'Maternidad y Mujer', title: 'Nutrición Especializada', intro: 'Asesoramiento nutricional en embarazo, postparto y lactancia.', description: 'Un plan de alimentación adaptado a cada etapa, que apoya tanto la recuperación física como el bienestar general de la madre.', indicated: ['Embarazo y postparto', 'Lactancia materna', 'Cambios de hábitos alimentarios'], includes: ['Valoración nutricional', 'Plan de alimentación personalizado', 'Seguimiento periódico'] },
+      'preparacion-parto': { eyebrow: 'Maternidad y Mujer', title: 'Preparación al Parto', intro: 'Llega al parto con el cuerpo y la información que necesitas.', description: 'Trabajamos movilidad pélvica, respiración y ejercicio específico para preparar el cuerpo de cara al parto, junto con información práctica sobre el proceso.', indicated: ['Embarazadas en el tercer trimestre', 'Primerizas con dudas sobre el parto'], includes: ['Ejercicios de movilidad pélvica', 'Técnicas de respiración', 'Resolución de dudas sobre el parto'] },
+      'dolor-embarazo': { eyebrow: 'Maternidad y Mujer', title: 'Dolores en el Embarazo', intro: 'Alivio de molestias lumbares, pélvicas y posturales durante el embarazo.', description: 'El embarazo cambia la postura y la carga sobre la columna y la pelvis. Tratamos estas molestias con técnicas seguras adaptadas a cada trimestre.', indicated: ['Dolor lumbar o pélvico en el embarazo', 'Ciática del embarazo', 'Molestias posturales'], includes: ['Valoración postural', 'Terapia manual segura para el embarazo', 'Pautas de ejercicio adaptado'] },
+      'diastasis': { eyebrow: 'Maternidad y Mujer', title: 'Trabajo Abdominal y Diástasis', intro: 'Recupera la funcionalidad abdominal tras el embarazo.', description: 'Valoramos y tratamos la diástasis abdominal con un programa de ejercicio progresivo que respeta la faja abdominal y el suelo pélvico.', indicated: ['Diástasis abdominal postparto', 'Debilidad de la faja abdominal'], includes: ['Valoración de la diástasis', 'Programa de ejercicio específico', 'Seguimiento de la evolución'] },
+      'cicatrices': { eyebrow: 'Maternidad y Mujer', title: 'Cicatrices de Cesárea', intro: 'Tratamiento manual para mejorar la movilidad de la cicatriz.', description: 'Trabajamos la cicatriz de cesárea para reducir adherencias, mejorar su movilidad y prevenir molestias asociadas a largo plazo.', indicated: ['Mujeres tras una cesárea', 'Cicatrices con adherencias o tirantez'], includes: ['Valoración de la cicatriz', 'Técnicas manuales específicas', 'Pautas de automasaje'] },
+      'porteo': { eyebrow: 'Maternidad y Mujer', title: 'Porteo', intro: 'Asesoramiento en porteo ergonómico para madres y bebés.', description: 'Te ayudamos a elegir y ajustar el sistema de porteo más adecuado para cuidar tu espalda y la postura del bebé.', indicated: ['Madres y padres que portean habitualmente', 'Dudas sobre ergonomía del porteo'], includes: ['Valoración postural', 'Ajuste del sistema de porteo', 'Recomendaciones personalizadas'] },
+      'incontinencias': { eyebrow: 'Maternidad y Mujer', title: 'Incontinencias', intro: 'Tratamiento del suelo pélvico para mejorar el control urinario.', description: 'Trabajamos la musculatura del suelo pélvico con ejercicios específicos para reducir o eliminar episodios de incontinencia urinaria.', indicated: ['Incontinencia urinaria de esfuerzo', 'Debilidad del suelo pélvico'], includes: ['Valoración funcional del suelo pélvico', 'Reeducación muscular específica', 'Pautas de ejercicio en casa'] },
+      'orofacial': { eyebrow: 'Fisioterapia Bebés', title: 'Fisioterapia Orofacial', intro: 'Tratamiento de la musculatura facial y oral en bebés.', description: 'Valoramos y tratamos alteraciones en la succión, deglución y musculatura orofacial que pueden afectar a la lactancia y al desarrollo del bebé.', indicated: ['Dificultades de succión', 'Frenillo lingual', 'Problemas de deglución'], includes: ['Valoración orofacial', 'Técnicas manuales suaves', 'Pautas para la lactancia'] },
+      'fisio-lactancia': { eyebrow: 'Fisioterapia Bebés', title: 'Fisioterapia en Lactancia', intro: 'Apoyo físico al bebé para una lactancia más cómoda.', description: 'Tratamos tensiones musculares del bebé, como tortícolis leve o restricciones de movimiento, que pueden dificultar un buen agarre durante la lactancia.', indicated: ['Bebés con dificultad de agarre', 'Tensión cervical en el recién nacido'], includes: ['Valoración del bebé', 'Técnicas manuales suaves', 'Coordinación con asesoría de lactancia'] },
+      'neurodesarrollo': { eyebrow: 'Fisioterapia Bebés', title: 'Valoración del Neurodesarrollo', intro: 'Seguimiento del desarrollo motor del bebé mes a mes.', description: 'Evaluamos los hitos motores esperados según la edad del bebé para detectar de forma temprana cualquier alteración y actuar cuanto antes.', indicated: ['Revisiones rutinarias del desarrollo', 'Bebés prematuros', 'Sospecha de retraso motor'], includes: ['Valoración de hitos motores', 'Informe de seguimiento', 'Pautas de estimulación para casa'] },
+      'osteopatia-pediatrica': { eyebrow: 'Fisioterapia Bebés', title: 'Osteopatía Pediátrica', intro: 'Técnicas suaves adaptadas a la fisiología del bebé.', description: 'La osteopatía pediátrica utiliza técnicas muy suaves para tratar tensiones derivadas del parto o el desarrollo, favoreciendo el confort general del bebé.', indicated: ['Bebés con cólicos o irritabilidad', 'Tensiones derivadas del parto'], includes: ['Valoración global del bebé', 'Técnicas osteopáticas suaves', 'Seguimiento de la evolución'] },
+      'digestivas': { eyebrow: 'Fisioterapia Bebés', title: 'Alteraciones Digestivas', intro: 'Alivio de cólicos y molestias digestivas del bebé.', description: 'Mediante masaje abdominal y técnicas suaves ayudamos a aliviar gases, cólicos y molestias digestivas frecuentes en los primeros meses.', indicated: ['Bebés con cólicos del lactante', 'Gases y molestias digestivas'], includes: ['Valoración digestiva', 'Masaje abdominal específico', 'Pautas para las familias'] },
+      'anquiloglosias': { eyebrow: 'Fisioterapia Bebés', title: 'Anquiloglosias', intro: 'Valoración y abordaje del frenillo lingual corto.', description: 'Valoramos la movilidad de la lengua del bebé y su impacto en la lactancia, coordinándonos si es necesario con otros especialistas.', indicated: ['Sospecha de frenillo lingual corto', 'Dificultades de succión persistentes'], includes: ['Valoración de la movilidad lingual', 'Pautas de manejo', 'Derivación si procede'] },
+      'desarrollo-motor': { eyebrow: 'Fisioterapia Bebés', title: 'Desarrollo Motor', intro: 'Acompañamos cada etapa del movimiento del bebé.', description: 'Desde el control cefálico hasta los primeros pasos, ofrecemos pautas y estimulación adaptadas a cada fase del desarrollo motor.', indicated: ['Seguimiento del desarrollo típico', 'Bebés con asimetrías de movimiento'], includes: ['Valoración por fases del desarrollo', 'Ejercicios de estimulación', 'Pautas para las familias'] },
+      'torticolis': { eyebrow: 'Fisioterapia Bebés', title: 'Tortícolis', intro: 'Tratamiento de la inclinación de cabeza más frecuente en bebés.', description: 'Tratamos la tortícolis muscular congénita y posicional con técnicas suaves y ejercicios para recuperar la simetría y la movilidad cervical del bebé.', indicated: ['Bebés con preferencia postural marcada', 'Tortícolis muscular congénita'], includes: ['Valoración cervical', 'Técnicas manuales suaves', 'Pautas posturales para casa'] },
+      'deformidades': { eyebrow: 'Fisioterapia Bebés', title: 'Deformidades Craneales', intro: 'Seguimiento y abordaje de plagiocefalia y braquicefalia.', description: 'Valoramos la forma craneal del bebé y, en caso necesario, trabajamos junto con pautas posturales y de estimulación para favorecer una evolución favorable.', indicated: ['Plagiocefalia posicional', 'Braquicefalia', 'Asimetrías craneales leves'], includes: ['Valoración craneal', 'Pautas posturales', 'Seguimiento periódico'] },
+      'porteo-ergonomico': { eyebrow: 'Fisioterapia Bebés', title: 'Porteo Ergonómico', intro: 'Asesoramiento sobre porteo seguro y saludable para el bebé.', description: 'Revisamos la postura del bebé en el sistema de porteo para asegurar un correcto desarrollo de caderas y columna desde los primeros meses.', indicated: ['Familias que portean al bebé', 'Dudas sobre la ergonomía del sistema'], includes: ['Valoración postural del bebé', 'Ajuste del porteo', 'Recomendaciones según la edad'] },
+    };
+
+    // ---------- DATOS DE PROFESIONALES (editable) ----------
+    const TEAM = {
+      salut: { name: 'Salut Morales', role: 'Co-Fundadora', photo: 'https://i.postimg.cc/dVcnnfs6/salut.png', desc: 'Fisioterapeuta y Osteópata con más de una década de experiencia clínica. Especializada en pediatría y salud femenina, lidera el área de desarrollo infantil con una visión integral del bienestar.', education: ['Grado en Fisioterapia, Universidad de Valencia', 'Máster en Osteopatía Pediátrica', 'Formación en Suelo Pélvico y Salud Femenina'], specialties: ['Fisioterapia y Osteopatía Pediátrica', 'Suelo Pélvico', 'Neurodesarrollo Infantil'] },
+      sergio: { name: 'Sergio', role: 'Co-Fundador', photo: 'https://i.postimg.cc/zvXYLfMG/sergio.png', desc: 'Fisioterapeuta por vocación y experto en movimiento. Especialista en fisioterapia invasiva y ejercicio terapéutico, combina la terapia manual con su labor como instructor de Pilates.', education: ['Grado en Fisioterapia, Universidad Católica de Valencia', 'Postgrado en Fisioterapia Invasiva', 'Formación en Pilates Terapéutico'], specialties: ['Fisioterapia Deportiva', 'Punción Seca e Invasiva', 'Ejercicio Terapéutico y Pilates'] },
+      neus: { name: 'Neus Casasús', role: 'Fisioterapeuta', photo: 'https://i.postimg.cc/2jJ0L6gd/Captura-de-pantalla-2026-04-13-005529.png', desc: 'Especialista en Suelo Pélvico y ejercicio terapéutico. Acompaña a nuestras pacientes en la etapa vital del pre y postparto, además de ser experta en la readaptación de lesiones deportivas.', education: ['Grado en Fisioterapia, Universidad de Valencia', 'Especialización en Suelo Pélvico y Obstetricia'], specialties: ['Embarazo y Postparto', 'Suelo Pélvico', 'Readaptación Deportiva'] },
+      berna: { name: 'Berna', role: 'Fisioterapeuta', photo: 'https://i.postimg.cc/Bbtw9PkQ/berna.png', desc: 'Apasionado del movimiento como medicina, es experto en terapia manual y fisioterapia invasiva. Su enfoque se centra en adaptar cada tratamiento al proceso vital del paciente.', education: ['Grado en Fisioterapia, Universidad CEU Cardenal Herrera', 'Formación en Terapia Manual Ortopédica'], specialties: ['Terapia Manual', 'Fisioterapia Invasiva', 'Tratamiento del Dolor Crónico'] },
+    };
+
+    // ---------- DATOS DE ARTÍCULOS DEL BLOG (editable) ----------
+    const ARTICLES = {
+      'diastasis-abdominal': {
+        tag: 'Maternidad', date: '12 jun 2026', title: '¿Qué es la diástasis abdominal y cómo se trata?',
+        excerpt: 'Te explicamos qué es la separación de los rectos abdominales tras el embarazo y cómo abordarla de forma segura.',
+        cover: 'https://images.unsplash.com/photo-1531983412531-1f49a365ffed?auto=format&fit=crop&q=80&w=900',
+        author: 'neus',
+        content: `<p>La diástasis abdominal es la separación de los músculos rectos del abdomen que ocurre de forma natural durante el embarazo, a medida que el útero crece. En la mayoría de los casos se reduce sola en las primeras semanas tras el parto, pero en otros persiste y conviene tratarla.</p>
+        <h3>¿Cómo sé si tengo diástasis?</h3>
+        <p>El signo más habitual es notar un abultamiento en la línea media del abdomen al hacer fuerza, por ejemplo al incorporarte de la cama o al toser. Una valoración manual por parte de un fisioterapeuta especializado permite medir la separación con precisión.</p>
+        <h3>¿Cómo se trata?</h3>
+        <ul>
+          <li>Ejercicio específico de activación profunda del abdomen</li>
+          <li>Trabajo coordinado con el suelo pélvico</li>
+          <li>Progresión gradual antes de retomar ejercicio de alto impacto</li>
+        </ul>
+        <p>Lo importante es no precipitarse: volver demasiado pronto a ejercicios de abdominales clásicos puede empeorar la diástasis en lugar de mejorarla.</p>`
+      },
+      'dolor-lumbar-oficina': {
+        tag: 'Fisioterapia', date: '28 may 2026', title: '5 causas de dolor lumbar si trabajas sentado todo el día',
+        excerpt: 'El dolor de espalda asociado a trabajos de oficina tiene patrones muy reconocibles. Repasamos las causas más frecuentes.',
+        cover: 'https://images.unsplash.com/photo-1517836357463-d25dfeac3438?auto=format&fit=crop&q=80&w=900',
+        author: 'sergio',
+        content: `<p>Pasar muchas horas sentado no es, en sí mismo, perjudicial. El problema suele venir de la postura mantenida, la falta de movimiento y la debilidad de la musculatura estabilizadora de la columna.</p>
+        <h3>Las causas más comunes</h3>
+        <ul>
+          <li>Postura mantenida sin pausas activas</li>
+          <li>Silla o pantalla mal ajustadas a tu altura</li>
+          <li>Debilidad de la musculatura del core</li>
+          <li>Tensión acumulada en isquiotibiales</li>
+          <li>Estrés, que aumenta la tensión muscular general</li>
+        </ul>
+        <p>La buena noticia es que la mayoría de estos factores se pueden trabajar con cambios sencillos: pausas cada hora, ajuste ergonómico del puesto y un programa de ejercicio orientado a fortalecer la zona lumbar.</p>`
+      },
+      'colicos-del-lactante': {
+        tag: 'Bebés', date: '15 may 2026', title: 'Cólicos del lactante: qué puede hacer la fisioterapia',
+        excerpt: 'Los cólicos son una de las consultas más habituales en los primeros meses. Te contamos cómo podemos ayudar.',
+        cover: 'https://images.unsplash.com/photo-1492725764893-90b379c2b6e7?auto=format&fit=crop&q=80&w=900',
+        author: 'salut',
+        content: `<p>Los cólicos del lactante afectan a un porcentaje muy alto de bebés durante sus primeros meses de vida. Aunque no existe una causa única, suelen relacionarse con inmadurez digestiva y acumulación de gases.</p>
+        <h3>¿Qué podemos hacer desde la fisioterapia?</h3>
+        <p>Mediante masaje abdominal específico y movilizaciones suaves ayudamos a favorecer el tránsito intestinal y aliviar la tensión abdominal del bebé. También enseñamos a las familias técnicas sencillas para aplicar en casa entre sesiones.</p>
+        <h3>¿Cuándo consultar?</h3>
+        <ul>
+          <li>Llanto intenso y prolongado, especialmente por la tarde-noche</li>
+          <li>El bebé encoge las piernas hacia el abdomen</li>
+          <li>Dificultad para expulsar gases</li>
+        </ul>
+        <p>Si los cólicos van acompañados de fiebre, vómitos o pérdida de peso, es importante consultar antes con el pediatra.</p>`
+      },
+    };
+
+    document.addEventListener('DOMContentLoaded', () => {
+
+      // ---------- NAVEGACIÓN ENTRE "PÁGINAS" ----------
+      const pages = document.querySelectorAll('.page');
+      const navLinks = document.querySelectorAll('.nav-link');
+      const navTriggers = document.querySelectorAll('[data-nav]');
+      const treatTriggers = document.querySelectorAll('[data-treat]');
+      const profileTriggers = document.querySelectorAll('[data-profile]');
+      const menuBtn = document.getElementById('mobile-menu');
+      const navMenu = document.getElementById('nav-menu');
+
+      function goToPage(pageId, tab) {
+        pages.forEach(p => p.classList.toggle('active', p.dataset.page === pageId));
+        navLinks.forEach(l => l.classList.toggle('active', l.dataset.nav === pageId));
+        window.scrollTo({ top: 0, behavior: 'instant' in window ? 'instant' : 'auto' });
+        history.pushState(null, '', '#' + pageId);
+
+        if (pageId === 'tratamientos' && tab) {
+          activateTab(tab);
+        }
+        menuBtn.classList.remove('active');
+        navMenu.classList.remove('active');
+
+        // Mueve el foco a la nueva "página" para usuarios de teclado y lectores de pantalla
+        const newPage = document.getElementById('page-' + pageId);
+        if (newPage) newPage.focus({ preventScroll: true });
+      }
+
+      function fillList(ulEl, items) {
+        ulEl.innerHTML = items.map(i => `<li>${i}</li>`).join('');
+      }
+
+      function openTreatment(key) {
+        const t = TREATMENTS[key];
+        if (!t) return;
+        document.getElementById('td-eyebrow').textContent = t.eyebrow;
+        document.getElementById('td-title').textContent = t.title;
+        document.getElementById('td-intro').textContent = t.intro;
+        document.getElementById('td-description').textContent = t.description;
+        fillList(document.getElementById('td-indicated'), t.indicated);
+        fillList(document.getElementById('td-includes'), t.includes);
+        goToPage('treat-detail');
+      }
+
+      function openProfile(key) {
+        const p = TEAM[key];
+        if (!p) return;
+        document.getElementById('pf-photo').src = p.photo;
+        document.getElementById('pf-photo').alt = p.name;
+        document.getElementById('pf-role').textContent = p.role;
+        document.getElementById('pf-name').textContent = p.name;
+        document.getElementById('pf-desc').textContent = p.desc;
+        fillList(document.getElementById('pf-education'), p.education);
+        fillList(document.getElementById('pf-specialties'), p.specialties);
+        goToPage('profile');
+      }
+
+      function openArticle(key) {
+        const a = ARTICLES[key];
+        if (!a) return;
+        const author = TEAM[a.author];
+        document.getElementById('art-tag').textContent = a.tag;
+        document.getElementById('art-date').textContent = a.date;
+        document.getElementById('art-title').textContent = a.title;
+        document.getElementById('art-cover').src = a.cover;
+        document.getElementById('art-cover').alt = a.title;
+        document.getElementById('art-content').innerHTML = a.content;
+        if (author) {
+          document.getElementById('art-author-photo').src = author.photo;
+          document.getElementById('art-author-photo').alt = author.name;
+          document.getElementById('art-author-name').textContent = author.name;
+          document.getElementById('art-author-role').textContent = author.role;
+        }
+        goToPage('article');
+      }
+
+      function blogCardHTML(key, a) {
+        return `<article class="blog-card animate-on-scroll" data-article="${key}">
+          <div class="blog-card-image"><img src="${a.cover}" alt="${a.title}" loading="lazy"></div>
+          <div class="blog-card-content">
+            <div class="blog-card-meta"><span class="blog-tag">${a.tag}</span><span class="blog-date">${a.date}</span></div>
+            <h3>${a.title}</h3>
+            <p class="blog-card-excerpt">${a.excerpt}</p>
+            <p class="blog-card-footer">Leer artículo →</p>
+          </div>
+        </article>`;
+      }
+
+      function renderBlogGrids() {
+        const html = Object.keys(ARTICLES).map(key => blogCardHTML(key, ARTICLES[key])).join('');
+        const gridFull = document.getElementById('blog-grid');
+        const gridHome = document.getElementById('blog-grid-home');
+        if (gridFull) gridFull.innerHTML = html;
+        if (gridHome) gridHome.innerHTML = Object.keys(ARTICLES).slice(0, 3).map(key => blogCardHTML(key, ARTICLES[key])).join('');
+
+        document.querySelectorAll('[data-article]').forEach(el => {
+          el.addEventListener('click', (e) => {
+            e.preventDefault();
+            openArticle(el.getAttribute('data-article'));
+          });
+        });
+      }
+      renderBlogGrids();
+
+      navTriggers.forEach(el => {
+        el.addEventListener('click', (e) => {
+          const pageId = el.getAttribute('data-nav');
+          const tab = el.getAttribute('data-tab');
+          if (pageId) {
+            e.preventDefault();
+            goToPage(pageId, tab);
+          }
+        });
+      });
+
+      treatTriggers.forEach(el => {
+        el.addEventListener('click', (e) => {
+          e.preventDefault();
+          openTreatment(el.getAttribute('data-treat'));
+        });
+      });
+
+      profileTriggers.forEach(el => {
+        el.addEventListener('click', (e) => {
+          e.preventDefault();
+          openProfile(el.getAttribute('data-profile'));
+        });
+      });
+
+      // Soporta carga directa por hash (#tratamientos, etc.)
+      const initialHash = window.location.hash.replace('#', '');
+      if (initialHash && document.getElementById('page-' + initialHash)) {
+        goToPage(initialHash);
+      }
+
+      window.addEventListener('popstate', () => {
+        const hash = window.location.hash.replace('#', '') || 'home';
+        if (document.getElementById('page-' + hash)) goToPage(hash);
+      });
+
+      // ---------- MENÚ HAMBURGUESA ----------
+      menuBtn.addEventListener('click', () => {
+        const isOpen = menuBtn.classList.toggle('active');
+        navMenu.classList.toggle('active');
+        menuBtn.setAttribute('aria-expanded', isOpen);
+      });
+
+      document.addEventListener('click', (e) => {
+        if (navMenu.classList.contains('active') && !navMenu.contains(e.target) && !menuBtn.contains(e.target)) {
+          menuBtn.classList.remove('active');
+          navMenu.classList.remove('active');
+        }
+      });
+
+      // ---------- TABS DE TRATAMIENTOS ----------
+      const tabs = document.querySelectorAll('.treat-tab');
+      const panels = document.querySelectorAll('.treat-panel');
+
+      function activateTab(tabName) {
+        tabs.forEach(t => t.classList.toggle('active', t.dataset.tab === tabName));
+        panels.forEach(p => p.classList.toggle('active', p.dataset.tab === tabName));
+      }
+
+      tabs.forEach(tab => {
+        tab.addEventListener('click', () => activateTab(tab.dataset.tab));
+      });
+
+      // ---------- SLIDER HERO ----------
+      const slides = document.querySelectorAll('.slide');
+      let currentSlide = 0;
+      if (slides.length > 1) {
+        setInterval(() => {
+          slides[currentSlide].classList.remove('active');
+          currentSlide = (currentSlide + 1) % slides.length;
+          slides[currentSlide].classList.add('active');
+        }, 5000);
+      }
+
+      // ---------- NAVBAR SCROLL ----------
+      window.addEventListener('scroll', () => {
+        const navbar = document.getElementById('navbar');
+        window.scrollY > 50 ? navbar.classList.add('scrolled') : navbar.classList.remove('scrolled');
+      });
+
+      // ---------- FAQ ACORDEÓN ----------
+      const faqItems = document.querySelectorAll('.faq-item');
+      faqItems.forEach(item => {
+        item.querySelector('.faq-question').addEventListener('click', () => {
+          const wasOpen = item.classList.contains('open');
+          faqItems.forEach(i => i.classList.remove('open'));
+          if (!wasOpen) item.classList.add('open');
+        });
+      });
+
+      // ---------- ANIMACIONES ON SCROLL ----------
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => { if (entry.isIntersecting) entry.target.classList.add('is-visible'); });
+      }, { threshold: 0.1 });
+      document.querySelectorAll('.animate-on-scroll').forEach(el => observer.observe(el));
+    });
+  </script>
+</body>
+</html>
